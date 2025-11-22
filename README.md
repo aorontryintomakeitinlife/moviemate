@@ -129,4 +129,3 @@ The app includes basic recommendation algorithms. For more advanced AI features 
 ## License
 
 MIT
-
