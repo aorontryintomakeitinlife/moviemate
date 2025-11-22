@@ -1,0 +1,34 @@
+# Python virtual environment - not needed in container
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Database files - will be created in container
+*.db
+*.sqlite
+*.sqlite3
+
+# Environment files - should use Docker environment variables
+.env
+.env.local
+
+# Git files - not needed in container
+.git/
+.gitignore
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+

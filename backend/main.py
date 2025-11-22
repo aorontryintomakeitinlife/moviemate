@@ -19,9 +19,17 @@ Base.metadata.create_all(bind=engine)
 app = FastAPI(title="MovieMate API", version="1.0.0")
 
 # CORS middleware
+# Allow origins from environment variable or default to localhost
+# In Docker, frontend is served on port 80, so we allow that
+import os
+allowed_origins = os.getenv(
+    "CORS_ORIGINS", 
+    "http://localhost:5173,http://localhost:3000,http://localhost"
+).split(",")
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://localhost:3000"],
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

@@ -19,6 +19,27 @@ A modern web application for tracking and managing your personal movie and TV sh
 
 ## Getting Started
 
+### Quick Start with Docker (Recommended)
+
+The easiest way to run MovieMate is using Docker:
+
+```bash
+# Build and start all services
+docker-compose up --build
+
+# Or use the quick start script
+./docker-start.sh
+```
+
+Access the app:
+- Frontend: http://localhost
+- Backend API: http://localhost:8000
+- API Docs: http://localhost:8000/docs
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for detailed deployment instructions with Docker and Jenkins.
+
+### Manual Setup
+
 ### Prerequisites
 
 - Python 3.8+
@@ -129,3 +150,4 @@ The app includes basic recommendation algorithms. For more advanced AI features 
 ## License
 
 MIT
+

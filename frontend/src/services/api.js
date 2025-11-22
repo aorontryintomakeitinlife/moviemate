@@ -1,6 +1,9 @@
 import axios from 'axios'
 
-const API_BASE_URL = 'http://localhost:8000'
+// Use environment variable for API URL, fallback to localhost for development
+// In Docker, nginx proxies /api to backend, so we use relative URL
+// import.meta.env.VITE_API_URL is set at build time by Vite
+const API_BASE_URL = import.meta.env.VITE_API_URL || (typeof window !== 'undefined' ? '' : 'http://localhost:8000')
 
 const api = axios.create({
   baseURL: API_BASE_URL,
